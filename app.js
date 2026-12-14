@@ -8,10 +8,18 @@ function state(label, input = false) {
 }
 function fit() {
   const el = $("monitor");
-  const font = Math.min(20, (el.clientWidth - 2 * parseFloat(getComputedStyle(el).paddingLeft) - 6) / 50);
+  const font = Math.min(24, (el.clientWidth - 2 * parseFloat(getComputedStyle(el).paddingLeft) - 6) / 50);
   $("screen").querySelector(".text").style.fontSize = Math.max(8, font) + "px";
 }
 addEventListener("resize", fit);
+addEventListener("fullscreenchange", () => {
+  $("fullscreen").textContent = document.fullscreenElement ? "EXIT FULL" : "FULLSCREEN";
+  setTimeout(fit, 50);
+});
+$("fullscreen").addEventListener("click", () => {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else $("vm-frame").requestFullscreen?.();
+});
 fit();
 async function boot() {
   const run = ++generation;
