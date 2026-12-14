@@ -1,4 +1,4 @@
-# Browser PC Lab (`CODERNORMIE // LAB 01`)
+# Shell86 (`Browser PC Lab`)
 
 A self-contained, zero-backend educational lab that boots a real 32-bit x86 Linux kernel and BusyBox userland directly inside your web browser using **v86** (x86-to-WebAssembly).
 
