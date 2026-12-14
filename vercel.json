@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "python3 setup.py --prepare-only && python3 -c \"import pathlib, shutil; d = pathlib.Path('dist'); shutil.rmtree(d, ignore_errors=True); d.mkdir(); [shutil.copy2(f, d / f) for f in ('index.html', 'style.css', 'app.js')]; shutil.copytree('assets', d / 'assets')\"",
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/assets/(.*)\\.wasm",
+      "headers": [
+        { "key": "Content-Type", "value": "application/wasm" }
+      ]
+    }
+  ]
+}

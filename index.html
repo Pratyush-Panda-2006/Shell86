@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Browser PC Lab | Codernormie</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a href="#vm-window" class="nav-logo">CODERNORMIE</a>
+      <div class="nav-right">
+        <span class="nav-tag">LAB 01</span>
+        <span class="nav-badge" aria-label="x86 Architecture">86</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="vm-window" class="section-beige vm-section" aria-label="Virtual machine">
+      <div class="container">
+        <div class="section-head">
+          <p class="utility-label">INTERACTIVE EMULATOR</p>
+          <h1>X86 LINUX CONSOLE</h1>
+        </div>
+
+        <div class="vm-frame">
+          <div class="bar">
+            <span id="status" class="status-pill" role="status">● STANDBY</span>
+            <div class="bar-actions">
+              <button id="boot" class="btn btn-red" type="button">BOOT LINUX</button>
+              <button id="restart" class="btn btn-yellow" type="button" disabled>RESTART</button>
+            </div>
+          </div>
+
+          <div class="monitor" id="monitor" tabindex="0" aria-label="Guest computer screen">
+            <div id="screen">
+              <div class="text"></div>
+              <canvas hidden></canvas>
+            </div>
+            <p id="hint">PRESS BOOT LINUX TO POWER ON.</p>
+          </div>
+
+          <form id="input" class="cmd-bar">
+            <label for="command" class="utility-label">GUEST INPUT</label>
+            <input id="command" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ps" disabled>
+            <button id="send" class="btn btn-black" type="submit" disabled>SEND ↵</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/libv86.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

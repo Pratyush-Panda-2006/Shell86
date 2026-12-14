@@ -1,0 +1,5 @@
+.busybox-i386
+.vercel
+dist/
+*.part
+__pycache__/
